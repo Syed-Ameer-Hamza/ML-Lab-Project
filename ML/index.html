@@ -1,0 +1,184 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Lab projects | DebugDoc</title>
+<link rel="icon" href="../Images/favicon.svg" type="image/svg+xml">
+<link href="../Content/bootstrap.min.css" rel="stylesheet">
+<link href="../Content/site.css?v=4" rel="stylesheet">
+
+<link href="../ML/css/ml-hub.css?v=2" rel="stylesheet">
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="dd-header" id="ddHeader">
+  <div class="container-xl inner">
+    <a class="dd-logo" href="../index.html">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+        <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <path d="M11 4.8v3.2M14 4.8v3.2M17 4.8v3.2M11 20v3.2M14 20v3.2M17 20v3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      DebugDoc
+    </a>
+    <button type="button" class="dd-menu-btn" onclick="document.getElementById('ddHeader').classList.toggle('open')" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="dd-nav">
+      <a href="../index.html" class="">Fix a Fault</a>
+      <a href="../Symptoms.html" class="">Symptoms</a>
+      <a href="../Components.html" class="">Parts</a>
+      <a href="../Help.html" class="">How It Works</a>
+      <a href="../Schema.html" class="">Database</a>
+      <a href="../ML/index.html" class="">ML Lab</a>
+    </nav>
+    <asp:Panel ID="pnlNavSearch" CssClass="dd-search" DefaultButton="btnNavSearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a96a3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      
+      <asp:LinkButton ID="btnNavSearch" CssClass="go" OnClick="NavSearch_Click" CausesValidation="false">Enter</asp:LinkButton>
+    </asp:Panel>
+    <div class="dd-account">
+      <asp:PlaceHolder ID="phLogin">
+        <a class="ghost" href="../Login.html">Log In</a>
+      </asp:PlaceHolder>
+      <asp:PlaceHolder ID="phUser" Visible="false">
+        <span class="stack-pill"><span class="dot"></span>
+          <a href="../Admin/index.html"></a>
+          &middot; <asp:LinkButton ID="lnkSignOut" OnClick="SignOut_Click" CausesValidation="false">sign out</asp:LinkButton>
+        </span>
+      </asp:PlaceHolder>
+      <a class="cta" href="../Suggest.html">Suggest a Fault</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="hero hero-sm">
+  <div class="container-xl">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="mb-1">ML Lab projects</h1>
+        <p class="mb-0">Our Applied Machine Learning Lab project, Fall 2026: one dataset for each kind of learning. Each part has its own page where you can try the trained models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<main class="container-xl pb-5" id="main">
+  
+  <div class="row g-4 overlap mb-5">
+    <div class="col-lg-4">
+      <a class="ml-card space" href="../ML/Asteroids.html">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <ellipse cx="160" cy="80" rx="128" ry="44" fill="none" stroke="#5ad1ff" stroke-opacity=".35" stroke-dasharray="3 5"/>
+            <ellipse cx="160" cy="80" rx="62" ry="58" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+            <circle cx="160" cy="80" r="9" fill="#ffc861"/>
+            <circle cx="222" cy="80" r="5" fill="#5ad1ff"/>
+            <circle cx="282" cy="62" r="4" fill="#e8eef9"/>
+            <path d="M282 62 L300 52" stroke="#e8eef9" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 1 &middot; Regression</span>
+          <h2>Asteroid speed predictor</h2>
+          <p>Predicts how fast an asteroid passes Earth from 16 orbital features. 4,687 NASA close approaches; best model is an ANN with R&sup2; 0.736.</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-lg-4">
+      <a class="ml-card pcb" href="../ML/PcbDefects.html">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <path d="M0 40 H90 L120 70 H220 L250 40 H320 M0 110 H70 L100 90 H180 M200 120 H320" fill="none" stroke="#d6964a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="120" cy="70" r="9" fill="#0b0d0d" stroke="#e2b15a" stroke-width="4"/>
+            <circle cx="180" cy="90" r="9" fill="#0b0d0d" stroke="#e2b15a" stroke-width="4"/>
+            <rect x="196" y="98" width="44" height="44" rx="3" fill="none" stroke="#ff6b5b" stroke-width="2.5" stroke-dasharray="6 4"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 2 &middot; Classification</span>
+          <h2>PCB defect inspector</h2>
+          <p>Sorts 2,953 bare-board defects into six types (short, open circuit, spur, mouse bite...). Tuned SVC reaches 84% accuracy.</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-lg-4">
+      <a class="ml-card romcom" href="../ML/Romcom.html">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <g fill-opacity=".85">
+              <circle cx="90" cy="60" r="6" fill="#F7A8C4"/><circle cx="104" cy="74" r="6" fill="#F7A8C4"/><circle cx="80" cy="82" r="6" fill="#F7A8C4"/>
+              <circle cx="160" cy="50" r="6" fill="#C2417A"/><circle cx="176" cy="66" r="6" fill="#C2417A"/><circle cx="150" cy="72" r="6" fill="#C2417A"/>
+              <circle cx="226" cy="92" r="6" fill="#7CCBA9"/><circle cx="242" cy="104" r="6" fill="#7CCBA9"/><circle cx="220" cy="112" r="6" fill="#7CCBA9"/>
+              <circle cx="140" cy="118" r="6" fill="#2F6F5B"/><circle cx="124" cy="110" r="6" fill="#2F6F5B"/>
+            </g>
+            <path d="M262 34c-5-9-19-6-19 4 0 9 19 18 19 18s19-9 19-18c0-10-14-13-19-4z" fill="#F07CA5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 3 &middot; Clustering</span>
+          <h2>Romcom cluster finder</h2>
+          <p>Groups 444 romantic comedies with K-Means, DBSCAN, hierarchical clustering and GMM. Type any movie to see its group and its closest "movie twins".</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <h2 class="section-title mb-3">About the project</h2>
+  <div class="card-dd card-body-dd mb-4 ml-about">
+    <p>The project builds an end-to-end ML system on three real datasets. Every part follows the same steps: cleaning, feature engineering, at least five graphs, models written from scratch next to scikit-learn models, hyperparameter tuning with grouped cross-validation, and an interactive test at the end.</p>
+    <p class="mb-0">Train and test sets are split <strong>by group</strong> (by asteroid, by PCB photo) so a model is never tested on something it has already seen. The pages run the trained models in the browser or show their saved predictions; nothing is sent to a server.</p>
+    <div class="ml-members">Syed Ameer Hamza (23L-6034) &middot; Meher Un Nisa (23L-6001)</div>
+  </div>
+
+</main>
+
+<footer class="dd-footer">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-line">DebugDoc</div>
+        <p class="mb-0">Step-by-step fault finding for boards, sensors and modules, backed by a SQL Server database.</p>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Guides</h4>
+        <a href="../index.html?all=1#results">All guides</a>
+        <a href="../Symptoms.html">By symptom</a>
+        <a href="../Help.html">How it works</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Parts</h4>
+        <a href="../Components.html">Component library</a>
+        <a href="../Suggest.html">Suggest a fault</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Project</h4>
+        <a href="../Schema.html">Database schema</a>
+        <a href="../ML/index.html">ML Lab projects</a>
+        <a href="../Admin/index.html">Admin</a>
+        <a href="https://github.com/Syed-Ameer-Hamza/DebugDoc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>Database Systems project &middot; 23L-6001 &middot; 23L-6034 &middot; 23L-6014</span>
+      <span>Layout inspired by iFixit repair guides</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../Scripts/bootstrap.bundle.min.js"></script>
+<script src="../Scripts/site.js"></script>
+</body>
+</html>

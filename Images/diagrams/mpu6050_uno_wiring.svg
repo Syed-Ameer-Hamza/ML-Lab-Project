@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="MPU6050 (GY-521) to Arduino Uno - I2C">
+<defs>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#CBD5E1"/></pattern>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D365"/><stop offset="1" stop-color="#C08A1E"/></linearGradient>
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity=".18"/></filter>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <g id="hpin"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="url(#gold)"/><circle r="2.4" fill="#3F2D0A"/></g>
+</defs>
+<rect width="640" height="400" fill="#FAFBFC"/><rect width="640" height="400" fill="url(#dots)"/>
+<text x="16" y="26" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">MPU6050 (GY-521) to Arduino Uno - I2C</text>
+<text x="16" y="42" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#6B7280">AD0 low = address 0x68 | GY-521 has on-board pull-ups</text>
+<rect x="585.2" y="20" width="14" height="4" rx="2" fill="#F59E0B"/><text x="603.2" y="25" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#6B7280">SCL</text><rect x="546.4000000000001" y="20" width="14" height="4" rx="2" fill="#2563EB"/><text x="564.4000000000001" y="25" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#6B7280">SDA</text><rect x="507.6000000000001" y="20" width="14" height="4" rx="2" fill="#1F2937"/><text x="525.6000000000001" y="25" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#6B7280">GND</text><rect x="474.4000000000001" y="20" width="14" height="4" rx="2" fill="#DC2626"/><text x="492.4000000000001" y="25" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#6B7280">5V</text>
+<g filter="url(#soft)"><rect x="40" y="70" width="150" height="174" rx="7" fill="#1B2230"/></g>
+<rect x="40" y="70" width="150" height="174" rx="7" fill="none" stroke="#0B0F17"/>
+<text x="115.0" y="87" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#E5E7EB" text-anchor="middle">Arduino Uno R3</text>
+<text x="115.0" y="98" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="500" fill="#9CA3AF" text-anchor="middle">ATmega328P</text>
+<use href="#hpin" x="178" y="110"/>
+<text x="167" y="113" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#9CA3AF" text-anchor="end">5V</text>
+<use href="#hpin" x="178" y="136"/>
+<text x="167" y="139" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#9CA3AF" text-anchor="end">GND</text>
+<use href="#hpin" x="178" y="162"/>
+<text x="167" y="165" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#9CA3AF" text-anchor="end">A4/SDA</text>
+<use href="#hpin" x="178" y="188"/>
+<text x="167" y="191" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#9CA3AF" text-anchor="end">A5/SCL</text>
+<use href="#hpin" x="178" y="214"/>
+<text x="167" y="217" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#9CA3AF" text-anchor="end">D2</text>
+<g filter="url(#soft)"><rect x="440" y="90" width="150" height="204" rx="7" fill="#1D4ED8"/></g>
+<rect x="440" y="90" width="150" height="204" rx="7" fill="none" stroke="#1E3A8A"/>
+<text x="515.0" y="107" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#F9FAFB" text-anchor="middle">GY-521</text>
+<text x="515.0" y="118" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="500" fill="#DBEAFE" text-anchor="middle">MPU-6050</text>
+<use href="#hpin" x="452" y="130"/>
+<text x="463" y="133" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">VCC</text>
+<use href="#hpin" x="452" y="150"/>
+<text x="463" y="153" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">GND</text>
+<use href="#hpin" x="452" y="170"/>
+<text x="463" y="173" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">SCL</text>
+<use href="#hpin" x="452" y="190"/>
+<text x="463" y="193" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">SDA</text>
+<use href="#hpin" x="452" y="210"/>
+<text x="463" y="213" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">XDA</text>
+<use href="#hpin" x="452" y="230"/>
+<text x="463" y="233" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">XCL</text>
+<use href="#hpin" x="452" y="250"/>
+<text x="463" y="253" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">AD0</text>
+<use href="#hpin" x="452" y="270"/>
+<text x="463" y="273" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="600" fill="#DBEAFE" text-anchor="start">INT</text>
+<path d="M178 110 C 315.0 110, 315.0 130, 452 130" stroke="#7F1D1D" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M178 110 C 315.0 110, 315.0 130, 452 130" stroke="#DC2626" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M178 110 C 315.0 110, 315.0 130, 452 130" stroke="#FCA5A5" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-1)"/>
+<circle cx="178" cy="110" r="3" fill="#7F1D1D"/>
+<circle cx="452" cy="130" r="3" fill="#7F1D1D"/>
+<path d="M178 136 C 315.0 136, 315.0 150, 452 150" stroke="#000000" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M178 136 C 315.0 136, 315.0 150, 452 150" stroke="#1F2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M178 136 C 315.0 136, 315.0 150, 452 150" stroke="#6B7280" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-1)"/>
+<circle cx="178" cy="136" r="3" fill="#000000"/>
+<circle cx="452" cy="150" r="3" fill="#000000"/>
+<path d="M178 188 C 315.0 188, 315.0 170, 452 170" stroke="#92400E" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M178 188 C 315.0 188, 315.0 170, 452 170" stroke="#F59E0B" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M178 188 C 315.0 188, 315.0 170, 452 170" stroke="#FDE68A" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-1)"/>
+<circle cx="178" cy="188" r="3" fill="#92400E"/>
+<circle cx="452" cy="170" r="3" fill="#92400E"/>
+<rect x="283.1" y="156.0" width="63.800000000000004" height="18" rx="5" fill="#fff" stroke="#FDE68A"/>
+<text x="315.0" y="169.0" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#92400E" text-anchor="middle">A5 -&gt; SCL</text>
+<path d="M178 162 C 315.0 162, 315.0 190, 452 190" stroke="#1E3A8A" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M178 162 C 315.0 162, 315.0 190, 452 190" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M178 162 C 315.0 162, 315.0 190, 452 190" stroke="#93C5FD" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-1)"/>
+<circle cx="178" cy="162" r="3" fill="#1E3A8A"/>
+<circle cx="452" cy="190" r="3" fill="#1E3A8A"/>
+<rect x="283.1" y="153.0" width="63.800000000000004" height="18" rx="5" fill="#fff" stroke="#93C5FD"/>
+<text x="315.0" y="166.0" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#1E3A8A" text-anchor="middle">A4 -&gt; SDA</text>
+<path d="M178 136 C 342.4 136, 287.6 250, 452 250" stroke="#000000" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M178 136 C 342.4 136, 287.6 250, 452 250" stroke="#1F2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M178 136 C 342.4 136, 287.6 250, 452 250" stroke="#6B7280" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-1)"/>
+<circle cx="178" cy="136" r="3" fill="#000000"/>
+<circle cx="452" cy="250" r="3" fill="#000000"/>
+<g fill="none" stroke="#2563EB"><circle cx="178" cy="162" r="10" stroke-width="2" filter="url(#glow)" opacity=".8"/><circle cx="178" cy="162" r="10" stroke-width="1.5"/></g>
+<g fill="none" stroke="#2563EB"><circle cx="178" cy="188" r="10" stroke-width="2" filter="url(#glow)" opacity=".8"/><circle cx="178" cy="188" r="10" stroke-width="1.5"/></g>
+<g fill="none" stroke="#2563EB"><circle cx="452" cy="190" r="10" stroke-width="2" filter="url(#glow)" opacity=".8"/><circle cx="452" cy="190" r="10" stroke-width="1.5"/></g>
+<g fill="none" stroke="#2563EB"><circle cx="452" cy="170" r="10" stroke-width="2" filter="url(#glow)" opacity=".8"/><circle cx="452" cy="170" r="10" stroke-width="1.5"/></g>
+<text x="16" y="384" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="500" fill="#4B5563" text-anchor="start">On ESP32 use GPIO21 = SDA and GPIO22 = SCL. Swapped SDA/SCL is the most common cause of 'no I2C device found'.</text>
+</svg>

@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> | DebugDoc</title>
+<link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
+<link href="Content/bootstrap.min.css" rel="stylesheet">
+<link href="Content/site.css?v=4" rel="stylesheet">
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="dd-header" id="ddHeader">
+  <div class="container-xl inner">
+    <a class="dd-logo" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+        <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <path d="M11 4.8v3.2M14 4.8v3.2M17 4.8v3.2M11 20v3.2M14 20v3.2M17 20v3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      DebugDoc
+    </a>
+    <button type="button" class="dd-menu-btn" onclick="document.getElementById('ddHeader').classList.toggle('open')" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="dd-nav">
+      <a href="index.html" class="">Fix a Fault</a>
+      <a href="Symptoms.html" class="">Symptoms</a>
+      <a href="Components.html" class="">Parts</a>
+      <a href="Help.html" class="">How It Works</a>
+      <a href="Schema.html" class="">Database</a>
+      <a href="ML/index.html" class="">ML Lab</a>
+    </nav>
+    <asp:Panel ID="pnlNavSearch" CssClass="dd-search" DefaultButton="btnNavSearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a96a3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      
+      <asp:LinkButton ID="btnNavSearch" CssClass="go" OnClick="NavSearch_Click" CausesValidation="false">Enter</asp:LinkButton>
+    </asp:Panel>
+    <div class="dd-account">
+      <asp:PlaceHolder ID="phLogin">
+        <a class="ghost" href="Login.html">Log In</a>
+      </asp:PlaceHolder>
+      <asp:PlaceHolder ID="phUser" Visible="false">
+        <span class="stack-pill"><span class="dot"></span>
+          <a href="Admin/index.html"></a>
+          &middot; <asp:LinkButton ID="lnkSignOut" OnClick="SignOut_Click" CausesValidation="false">sign out</asp:LinkButton>
+        </span>
+      </asp:PlaceHolder>
+      <a class="cta" href="Suggest.html">Suggest a Fault</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="hero hero-sm">
+  <div class="container-xl">
+    <a href="Components.html" class="chip">&larr; Component library</a>
+    <h1 class="mb-1 mt-3"></h1>
+    <p class="mb-2"></p>
+    <div class="d-flex flex-wrap gap-1"></div>
+  </div>
+</section>
+
+
+<main class="container-xl pb-5" id="main">
+  
+  <div class="row g-4 overlap mb-4">
+    <!-- specifications -->
+    <div class="col-lg-7">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Specifications</span><span class="legend ms-auto mono"></span></div>
+        <div class="card-body-dd d-flex flex-column flex-md-row gap-4">
+          <div class="comp-thumb flex-shrink-0" style="width:220px;height:170px;margin:0"></div>
+          <dl class="spec flex-grow-1">
+            <dt>Key specs</dt><dd class="mono" style="font-size:.82rem"></dd>
+            <dt>Part number</dt><dd class="mono"></dd>
+            <dt>Manufacturer</dt><dd></dd>
+            <dt>Category</dt><dd></dd>
+            <dt>Package</dt><dd></dd>
+            <dt>Lifecycle</dt><dd></dd>
+            <dt>Also known as</dt><dd></dd>
+            <dt>Datasheet</dt><dd></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <!-- common faults -->
+    <div class="col-lg-5">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Common faults</span></div>
+        <asp:Repeater ID="rptFaults">
+          <HeaderTemplate><ul class="list-dd"></HeaderTemplate>
+          <ItemTemplate>
+            <li>
+              <div class="grow"><div class="ttl"></div><div class="sub"></div></div>
+              <a class="btn btn-cobalt btn-sm" href="">Open guide</a>
+            </li>
+          </ItemTemplate>
+          <FooterTemplate></ul></FooterTemplate>
+        </asp:Repeater>
+        <asp:Panel ID="pnlNoFaults" CssClass="empty" Visible="false">No faults recorded for this part.</asp:Panel>
+        <asp:PlaceHolder ID="phIdeas">
+          <div class="card-head" style="border-top:1px solid var(--border)"><span class="title">Project ideas using it</span></div>
+          <asp:Repeater ID="rptIdeas">
+            <HeaderTemplate><ul class="list-dd"></HeaderTemplate>
+            <ItemTemplate><li><div class="grow"><div class="ttl"></div></div></li></ItemTemplate>
+            <FooterTemplate></ul></FooterTemplate>
+          </asp:Repeater>
+        </asp:PlaceHolder>
+      </div>
+    </div>
+  </div>
+
+  <!-- pictures and pinouts -->
+  <div class="card-dd mb-4">
+    <div class="card-head"><span class="title">Pictures, pinouts and wiring diagrams</span></div>
+    <asp:Repeater ID="rptImages">
+      <HeaderTemplate><div class="gallery"></HeaderTemplate>
+      <ItemTemplate>
+        <figure>
+          <a class="thumb" href="" target="_blank"><img src="" alt="" loading="lazy"></a>
+          <figcaption><span class="kind"></span> &middot; 
+            <span class="src"></span></figcaption>
+        </figure>
+      </ItemTemplate>
+      <FooterTemplate></div></FooterTemplate>
+    </asp:Repeater>
+    <asp:Panel ID="pnlNoImages" CssClass="empty" Visible="false">No pictures yet.</asp:Panel>
+  </div>
+
+  <div class="row g-4">
+    <!-- pinout -->
+    <div class="col-lg-6">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Pinout</span></div>
+        <asp:GridView ID="gvPins" AutoGenerateColumns="false" CssClass="grid-dd" GridLines="None" EmptyDataText="No pinout stored.">
+          <Columns>
+            
+            
+            
+            
+          </Columns>
+        </asp:GridView>
+      </div>
+    </div>
+    <!-- parameters -->
+    <div class="col-lg-6">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Electrical parameters</span><span class="legend ms-auto">min / typical / max</span></div>
+        <asp:GridView ID="gvParams" AutoGenerateColumns="false" CssClass="grid-dd" GridLines="None" EmptyDataText="No parameters stored.">
+          <Columns>
+            
+            
+            
+            
+            
+          </Columns>
+        </asp:GridView>
+      </div>
+    </div>
+    <!-- suppliers -->
+    <div class="col-lg-6">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Where to buy</span><span class="legend ms-auto">cheapest first</span></div>
+        <asp:GridView ID="gvOffers" AutoGenerateColumns="false" CssClass="grid-dd" GridLines="None" EmptyDataText="No supplier offers.">
+          <Columns>
+            
+            
+            
+            
+            
+          </Columns>
+        </asp:GridView>
+      </div>
+    </div>
+    <!-- substitutes -->
+    <div class="col-lg-6">
+      <div class="card-dd h-100">
+        <div class="card-head"><span class="title">Substitutes</span><span class="legend ms-auto">parts you can use instead</span></div>
+        <asp:GridView ID="gvSubs" AutoGenerateColumns="false" CssClass="grid-dd" GridLines="None" EmptyDataText="No substitutes recorded.">
+          <Columns>
+            
+            
+            
+          </Columns>
+        </asp:GridView>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="dd-footer">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-line">DebugDoc</div>
+        <p class="mb-0">Step-by-step fault finding for boards, sensors and modules, backed by a SQL Server database.</p>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Guides</h4>
+        <a href="index.html?all=1#results">All guides</a>
+        <a href="Symptoms.html">By symptom</a>
+        <a href="Help.html">How it works</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Parts</h4>
+        <a href="Components.html">Component library</a>
+        <a href="Suggest.html">Suggest a fault</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Project</h4>
+        <a href="Schema.html">Database schema</a>
+        <a href="ML/index.html">ML Lab projects</a>
+        <a href="Admin/index.html">Admin</a>
+        <a href="https://github.com/Syed-Ameer-Hamza/DebugDoc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>Database Systems project &middot; 23L-6001 &middot; 23L-6034 &middot; 23L-6014</span>
+      <span>Layout inspired by iFixit repair guides</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="Scripts/bootstrap.bundle.min.js"></script>
+<script src="Scripts/site.js"></script>
+</body>
+</html>

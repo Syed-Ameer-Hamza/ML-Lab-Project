@@ -1,0 +1,308 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> | DebugDoc</title>
+<link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
+<link href="Content/bootstrap.min.css" rel="stylesheet">
+<link href="Content/site.css?v=4" rel="stylesheet">
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="dd-header" id="ddHeader">
+  <div class="container-xl inner">
+    <a class="dd-logo" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+        <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <path d="M11 4.8v3.2M14 4.8v3.2M17 4.8v3.2M11 20v3.2M14 20v3.2M17 20v3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      DebugDoc
+    </a>
+    <button type="button" class="dd-menu-btn" onclick="document.getElementById('ddHeader').classList.toggle('open')" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="dd-nav">
+      <a href="index.html" class="">Fix a Fault</a>
+      <a href="Symptoms.html" class="">Symptoms</a>
+      <a href="Components.html" class="">Parts</a>
+      <a href="Help.html" class="">How It Works</a>
+      <a href="Schema.html" class="">Database</a>
+      <a href="ML/index.html" class="">ML Lab</a>
+    </nav>
+    <asp:Panel ID="pnlNavSearch" CssClass="dd-search" DefaultButton="btnNavSearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a96a3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      
+      <asp:LinkButton ID="btnNavSearch" CssClass="go" OnClick="NavSearch_Click" CausesValidation="false">Enter</asp:LinkButton>
+    </asp:Panel>
+    <div class="dd-account">
+      <asp:PlaceHolder ID="phLogin">
+        <a class="ghost" href="Login.html">Log In</a>
+      </asp:PlaceHolder>
+      <asp:PlaceHolder ID="phUser" Visible="false">
+        <span class="stack-pill"><span class="dot"></span>
+          <a href="Admin/index.html"></a>
+          &middot; <asp:LinkButton ID="lnkSignOut" OnClick="SignOut_Click" CausesValidation="false">sign out</asp:LinkButton>
+        </span>
+      </asp:PlaceHolder>
+      <a class="cta" href="Suggest.html">Suggest a Fault</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="container-xl">
+    <div class="row">
+      <div class="col-lg-9">
+        <a href="index.html" class="chip mb-3">&larr; All guides</a>
+        <h1 class="mb-1 mt-3"></h1>
+        <p class="mb-0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<main class="container-xl pb-5" id="main">
+  
+  <!-- Main area -->
+  <section class="workbench mb-5">
+    <div class="row g-4">
+
+      <!-- Left side -->
+      <div class="col-12 col-stage">
+        <div class="card-dd h-100 d-flex flex-column">
+          <div class="card-head flex-wrap">
+            <span class="title"></span>
+            <asp:PlaceHolder ID="phLegend">
+            <div class="legend ms-auto">
+              <span><i style="background:#DC2626"></i>3V3</span>
+              <span><i style="background:#1F2937"></i>GND</span>
+              <span><i style="background:#2563EB"></i>SDA</span>
+              <span><i style="background:#F59E0B"></i>SCL</span>
+            </div>
+            </asp:PlaceHolder>
+          </div>
+
+          <!-- Wiring view -->
+          <div class="stage flex-grow-1" id="view-wiring">
+            <dd:Esp32Mpu6050 ID="svgEsp32Mpu" />
+            
+          </div>
+
+          <!-- Step pictures -->
+          <div id="view-gallery" class="flex-grow-1 d-none">
+            <asp:Repeater ID="rptImages">
+              <HeaderTemplate><div class="gallery"></HeaderTemplate>
+              <ItemTemplate>
+                <figure>
+                  <a class="thumb" href="" target="_blank"><img src="" alt=""></a>
+                  <figcaption><span class="kind"></span> &middot; 
+                    <span class="src"></span></figcaption>
+                </figure>
+              </ItemTemplate>
+              <FooterTemplate></div></FooterTemplate>
+            </asp:Repeater>
+          </div>
+
+          <!-- Pinout table -->
+          <div id="view-table" class="flex-grow-1 d-none">
+            <div class="table-responsive">
+              <asp:Repeater ID="rptPins">
+                <HeaderTemplate><table class="table pin-table"><thead><tr><th>Component</th><th>Pin</th><th>Name</th><th>Function</th><th>Direction</th></tr></thead><tbody></HeaderTemplate>
+                <ItemTemplate>
+                  <tr class="">
+                    <td class="fw-semibold"></td>
+                    <td class="mono"></td>
+                    <td class="mono"></td>
+                    <td></td>
+                    <td class="mono"></td>
+                  </tr>
+                </ItemTemplate>
+                <FooterTemplate></tbody></table></FooterTemplate>
+              </asp:Repeater>
+            </div>
+            <p class="text-3 px-3 pb-3 mb-0" style="font-size:.82rem"></p>
+          </div>
+
+          <div class="toolbar">
+            <div class="seg" role="tablist">
+              <button type="button" class="active" data-view="wiring" role="tab">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18c6 0 6-12 16-12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/></svg>
+                Wiring View
+              </button>
+              <button type="button" data-view="table" role="tab">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="10" y1="10" x2="10" y2="20"/></svg>
+                Pinout Table
+              </button>
+              <asp:PlaceHolder ID="phGalleryBtn">
+              <button type="button" data-view="gallery" role="tab">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>
+                Diagrams ()
+              </button>
+              </asp:PlaceHolder>
+            </div>
+            <button type="button" class="tool-btn" id="zoomBtn" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              Zoom
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side -->
+      <div class="col-12 col-decide">
+        <div class="card-dd h-100 p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-semibold" style="font-size:.88rem"></span>
+            <asp:HyperLink ID="lnkPrevious" style="font-size:.85rem">&larr; Previous</asp:HyperLink>
+          </div>
+          <div class="progress-seg mb-3"></div>
+          <div class="eyebrow mb-3"></div>
+
+          
+          <asp:PlaceHolder ID="phQuestion">
+            <h2 class="question mb-2"></h2>
+            <p class="text-2 mb-4" style="font-size:.92rem"></p>
+
+            <div class="probe mb-4">
+              <div class="probe-title">
+                <!-- multimeter icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="8" y="5" width="8" height="5" rx="1"/><circle cx="12" cy="15" r="2.6"/>
+                  <line x1="12" y1="15" x2="13.6" y2="13.4" stroke-linecap="round"/>
+                </svg>
+                
+              </div>
+              <ul>
+                <li><span class="k">Tool</span><span class="v"></span></li>
+                <li><span class="k">Check</span><span class="v"></span></li>
+                <li><span class="k">Expect</span><span class="v"></span></li>
+              </ul>
+            </div>
+            <asp:PlaceHolder ID="phStepWarn"><div class="warn mb-3"></div></asp:PlaceHolder>
+
+            <div class="d-grid gap-2 mt-auto">
+              
+              <asp:LinkButton ID="yesBtn" ClientIDMode="Static" CssClass="btn btn-answer btn-yes" OnClick="Yes_Click" CausesValidation="false">
+                <span class="d-flex align-items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg>
+                  Yes
+                </span>
+                <span class="kbd">Y</span>
+              </asp:LinkButton>
+              <asp:LinkButton ID="noBtn" ClientIDMode="Static" CssClass="btn btn-answer btn-no" OnClick="No_Click" CausesValidation="false">
+                <span class="d-flex align-items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                  No
+                </span>
+                <span class="kbd">N</span>
+              </asp:LinkButton>
+            </div>
+            <div class="status-line text-3 mt-2 text-center" id="status" aria-live="polite">Keyboard: <span class="mono">Y</span> = yes, <span class="mono">N</span> = no</div>
+            <div class="help-hint mt-2">Not sure? Check the <strong>Diagrams</strong> and <strong>Pinout Table</strong> tabs on the left.</div>
+          </asp:PlaceHolder>
+
+          
+          <asp:PlaceHolder ID="phFix" Visible="false">
+            <div class="verdict verdict-fix mb-3">
+              <div class="label mb-1">Likely cause</div>
+              <div class="fw-semibold"></div>
+            </div>
+            <div class="eyebrow mb-1">Fix</div>
+            <h2 class="question mb-3" style="font-size:1.25rem"></h2>
+            <div class="d-flex flex-wrap gap-2 mb-3"></div>
+            <div class="probe mb-3">
+              <ul>
+                <li><span class="k">Tools</span><span class="v"></span></li>
+                <li><span class="k">Rating</span><span class="v"></span></li>
+              </ul>
+            </div>
+            <asp:PlaceHolder ID="phFixWarn"><div class="warn mb-3"></div></asp:PlaceHolder>
+
+            
+            <asp:PlaceHolder ID="phFeedback">
+              <div class="fw-semibold mb-2" style="font-size:.88rem">Did this fix work?</div>
+              <div class="d-flex gap-2 mb-3">
+                <asp:LinkButton ID="btnWorked" CssClass="btn btn-answer btn-yes py-2" OnClick="Worked_Click" CausesValidation="false">It worked</asp:LinkButton>
+                <asp:LinkButton ID="btnFailed" CssClass="btn btn-answer btn-no py-2" OnClick="Failed_Click" CausesValidation="false">It did not work</asp:LinkButton>
+              </div>
+            </asp:PlaceHolder>
+            
+          </asp:PlaceHolder>
+
+          
+          <asp:PlaceHolder ID="phPassed" Visible="false">
+            <div class="verdict verdict-pass mb-3">
+              <div class="label mb-1">Result</div>
+              <div class="fw-semibold"></div>
+            </div>
+          </asp:PlaceHolder>
+
+          <asp:PlaceHolder ID="phOtherFixes" Visible="false">
+            <div class="eyebrow mb-2 mt-1"></div>
+            <asp:Repeater ID="rptOtherFixes">
+              <HeaderTemplate><ol class="ps-3 mb-3" style="font-size:.9rem"></HeaderTemplate>
+              <ItemTemplate><li class="mb-2"> <span class="text-3 mono" style="font-size:.75rem">&middot;  &middot; </span></li></ItemTemplate>
+              <FooterTemplate></ol></FooterTemplate>
+            </asp:Repeater>
+          </asp:PlaceHolder>
+
+          <asp:PlaceHolder ID="phRestart" Visible="false">
+            <div class="d-flex gap-2 mt-auto">
+              <asp:HyperLink ID="lnkRestart" CssClass="btn-ghost">Restart guide</asp:HyperLink>
+              <a class="btn-ghost" href="index.html">Other faults</a>
+            </div>
+          </asp:PlaceHolder>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dd-footer">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-line">DebugDoc</div>
+        <p class="mb-0">Step-by-step fault finding for boards, sensors and modules, backed by a SQL Server database.</p>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Guides</h4>
+        <a href="index.html?all=1#results">All guides</a>
+        <a href="Symptoms.html">By symptom</a>
+        <a href="Help.html">How it works</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Parts</h4>
+        <a href="Components.html">Component library</a>
+        <a href="Suggest.html">Suggest a fault</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h4>Project</h4>
+        <a href="Schema.html">Database schema</a>
+        <a href="ML/index.html">ML Lab projects</a>
+        <a href="Admin/index.html">Admin</a>
+        <a href="https://github.com/Syed-Ameer-Hamza/DebugDoc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>Database Systems project &middot; 23L-6001 &middot; 23L-6034 &middot; 23L-6014</span>
+      <span>Layout inspired by iFixit repair guides</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="Scripts/bootstrap.bundle.min.js"></script>
+<script src="Scripts/site.js"></script>
+</body>
+</html>

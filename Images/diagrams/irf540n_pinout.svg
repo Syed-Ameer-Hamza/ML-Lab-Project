@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="IRF540N pinout (TO-220)">
+<defs>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#CBD5E1"/></pattern>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D365"/><stop offset="1" stop-color="#C08A1E"/></linearGradient>
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity=".18"/></filter>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <g id="hpin"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="url(#gold)"/><circle r="2.4" fill="#3F2D0A"/></g>
+</defs>
+<rect width="640" height="400" fill="#FAFBFC"/><rect width="640" height="400" fill="url(#dots)"/>
+<text x="16" y="26" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">IRF540N pinout (TO-220)</text>
+<text x="16" y="42" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#6B7280">Front view, text facing you, legs down</text>
+
+<rect x="270" y="70" width="100" height="40" rx="4" fill="#D1D5DB" stroke="#6B7280"/>
+<circle cx="320" cy="90" r="9" fill="#FAFBFC" stroke="#6B7280"/>
+<rect x="270" y="108" width="100" height="90" rx="3" fill="#111827" stroke="#000"/>
+<text x="320" y="158" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#E5E7EB" text-anchor="middle">IRF540N</text>
+<rect x="286" y="198" width="8" height="90" fill="url(#gold)"/>
+<text x="290" y="305" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">G</text>
+<path d="M290 312 L224.0 326" stroke="#D1D5DB" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="218.0" y="338" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="500" fill="#4B5563" text-anchor="middle">gate</text>
+<rect x="316" y="198" width="8" height="90" fill="url(#gold)"/>
+<text x="320" y="305" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">D</text>
+<path d="M320 312 L320.0 326" stroke="#D1D5DB" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="320.0" y="338" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="500" fill="#4B5563" text-anchor="middle">drain</text>
+<rect x="346" y="198" width="8" height="90" fill="url(#gold)"/>
+<text x="350" y="305" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">S</text>
+<path d="M350 312 L416.0 326" stroke="#D1D5DB" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="422.0" y="338" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="500" fill="#4B5563" text-anchor="middle">source</text>
+<text x="390" y="92" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="600" fill="#374151" text-anchor="start">tab = D</text>
+<text x="16" y="384" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="500" fill="#4B5563" text-anchor="start">Needs ~10 V on the gate to switch fully - use IRLZ44N (logic level) for 5 V / 3.3 V GPIO.</text>
+</svg>
