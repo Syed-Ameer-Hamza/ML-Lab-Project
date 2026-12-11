@@ -1,0 +1,93 @@
+﻿
+
+
+<asp:Content ContentPlaceHolderID="TitleContent">ML Lab projects | DebugDoc</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeadContent">
+<link href="<%= ResolveUrl("~/ML/css/ml-hub.css") %>?v=2" rel="stylesheet">
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeroContent">
+<section class="hero hero-sm">
+  <div class="container-xl">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="mb-1">ML Lab projects</h1>
+        <p class="mb-0">Our Applied Machine Learning Lab project, Fall 2026: one dataset for each kind of learning. Each part has its own page where you can try the trained models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="MainContent">
+  <div class="row g-4 overlap mb-5">
+    <div class="col-lg-4">
+      <a class="ml-card space" href="<%= ResolveUrl("~/ML/Asteroids.html") %>">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <ellipse cx="160" cy="80" rx="128" ry="44" fill="none" stroke="#5ad1ff" stroke-opacity=".35" stroke-dasharray="3 5"/>
+            <ellipse cx="160" cy="80" rx="62" ry="58" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+            <circle cx="160" cy="80" r="9" fill="#ffc861"/>
+            <circle cx="222" cy="80" r="5" fill="#5ad1ff"/>
+            <circle cx="282" cy="62" r="4" fill="#e8eef9"/>
+            <path d="M282 62 L300 52" stroke="#e8eef9" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 1 &middot; Regression</span>
+          <h2>Asteroid speed predictor</h2>
+          <p>Predicts how fast an asteroid passes Earth from 16 orbital features. 4,687 NASA close approaches; best model is an ANN with R&sup2; 0.736.</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-lg-4">
+      <a class="ml-card pcb" href="<%= ResolveUrl("~/ML/PcbDefects.html") %>">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <path d="M0 40 H90 L120 70 H220 L250 40 H320 M0 110 H70 L100 90 H180 M200 120 H320" fill="none" stroke="#d6964a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="120" cy="70" r="9" fill="#0b0d0d" stroke="#e2b15a" stroke-width="4"/>
+            <circle cx="180" cy="90" r="9" fill="#0b0d0d" stroke="#e2b15a" stroke-width="4"/>
+            <rect x="196" y="98" width="44" height="44" rx="3" fill="none" stroke="#ff6b5b" stroke-width="2.5" stroke-dasharray="6 4"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 2 &middot; Classification</span>
+          <h2>PCB defect inspector</h2>
+          <p>Sorts 2,953 bare-board defects into six types (short, open circuit, spur, mouse bite...). Tuned SVC reaches 84% accuracy.</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-lg-4">
+      <a class="ml-card romcom" href="<%= ResolveUrl("~/ML/Romcom.html") %>">
+        <div class="art">
+          <svg viewBox="0 0 320 150" aria-hidden="true">
+            <g fill-opacity=".85">
+              <circle cx="90" cy="60" r="6" fill="#F7A8C4"/><circle cx="104" cy="74" r="6" fill="#F7A8C4"/><circle cx="80" cy="82" r="6" fill="#F7A8C4"/>
+              <circle cx="160" cy="50" r="6" fill="#C2417A"/><circle cx="176" cy="66" r="6" fill="#C2417A"/><circle cx="150" cy="72" r="6" fill="#C2417A"/>
+              <circle cx="226" cy="92" r="6" fill="#7CCBA9"/><circle cx="242" cy="104" r="6" fill="#7CCBA9"/><circle cx="220" cy="112" r="6" fill="#7CCBA9"/>
+              <circle cx="140" cy="118" r="6" fill="#2F6F5B"/><circle cx="124" cy="110" r="6" fill="#2F6F5B"/>
+            </g>
+            <path d="M262 34c-5-9-19-6-19 4 0 9 19 18 19 18s19-9 19-18c0-10-14-13-19-4z" fill="#F07CA5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Part 3 &middot; Clustering</span>
+          <h2>Romcom cluster finder</h2>
+          <p>Groups 444 romantic comedies with K-Means, DBSCAN, hierarchical clustering and GMM. Type any movie to see its group and its closest "movie twins".</p>
+          <span class="go">Open page &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <h2 class="section-title mb-3">About the project</h2>
+  <div class="card-dd card-body-dd mb-4 ml-about">
+    <p>The project builds an end-to-end ML system on three real datasets. Every part follows the same steps: cleaning, feature engineering, at least five graphs, models written from scratch next to scikit-learn models, hyperparameter tuning with grouped cross-validation, and an interactive test at the end.</p>
+    <p class="mb-0">Train and test sets are split <strong>by group</strong> (by asteroid, by PCB photo) so a model is never tested on something it has already seen. The pages run the trained models in the browser or show their saved predictions; nothing is sent to a server.</p>
+    <div class="ml-members">Syed Ameer Hamza (23L-6034) &middot; Meher Un Nisa (23L-6001)</div>
+  </div>
+</asp:Content>
+

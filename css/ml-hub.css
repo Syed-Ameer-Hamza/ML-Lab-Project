@@ -1,0 +1,20 @@
+/* ML Lab hub */
+.ml-card { display: flex; flex-direction: column; height: 100%; border-radius: var(--r); overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow); color: var(--text); transition: transform .2s var(--ease), box-shadow .2s; }
+.ml-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); color: var(--text); }
+.ml-card .art { height: 150px; }
+.ml-card .art svg { width: 100%; height: 100%; display: block; }
+.ml-card .body { padding: 1.2rem 1.35rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+.ml-card h2 { font-size: 1.2rem; font-weight: 700; margin: .35rem 0 .45rem; }
+.ml-card p { color: var(--text-2); font-size: .92rem; margin-bottom: 1rem; }
+.ml-card .tag { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
+.ml-card .go { margin-top: auto; font-weight: 600; font-size: .9rem; }
+
+.ml-card.space .art { background: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 70% 20%, #fff6, transparent), radial-gradient(1px 1px at 85% 75%, #fff8, transparent), radial-gradient(1px 1px at 35% 80%, #fff5, transparent), linear-gradient(160deg, #0a1230, #060a18); }
+.ml-card.space .go { color: #1b8fd1; }
+.ml-card.pcb .art { background: radial-gradient(400px 160px at 90% 0%, rgba(214,150,74,.18), transparent 70%), linear-gradient(160deg, #181c1b, #0b0d0d); }
+.ml-card.pcb .go { color: #b86a1c; }
+.ml-card.romcom .art { background: linear-gradient(180deg, #FBE2EA, #F4EFE7); }
+.ml-card.romcom .go { color: #C2417A; }
+
+.ml-about p { color: var(--text-2); max-width: 80ch; }
+.ml-members { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--text-3); }

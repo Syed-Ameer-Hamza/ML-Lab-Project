@@ -1,0 +1,62 @@
+﻿
+
+
+<asp:Content ContentPlaceHolderID="TitleContent">Asteroid speed predictor | ML Lab | DebugDoc</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeadContent">
+<link href="<%= ResolveUrl("~/ML/css/asteroids.css") %>?v=4" rel="stylesheet">
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeroContent">
+<div class="ast">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="sp-wrap">
+    <a class="sp-back" href="<%= ResolveUrl("~/ML/index.html") %>">&larr; ML Lab</a>
+    <header class="sp-header">
+      <div class="sp-kicker">Part 1 &middot; Regression</div>
+      <h1>Asteroid <span>Speed</span> Predictor</h1>
+      <p class="sp-sub">Type an asteroid's NEO Reference ID and our neural network (trained on 4,687 NASA close approaches) predicts how fast it passes Earth.</p>
+    </header>
+
+    <div class="sp-search">
+      <input id="q" type="text" inputmode="numeric" placeholder="Try &quot;2446862&quot;, &quot;3723955&quot;&hellip;" autocomplete="off" aria-label="NEO Reference ID">
+      <div class="sp-sug" id="sug"></div>
+    </div>
+    <div class="sp-picks"><span>Asteroids the model never saw: tap one</span><div id="picks"></div></div>
+
+    <div class="sp-card sp-res" id="res">
+      <h2 id="rt"></h2>
+      <div class="sp-meta" id="rm"></div>
+      <div class="sp-visits" id="rv"></div>
+      <span class="sp-badge" id="rb"></span>
+      <p class="sp-desc" id="rd"></p>
+      <div class="sp-note" id="rn" style="display:none"></div>
+    </div>
+    <div class="sp-grid sp-res" id="res2">
+      <div class="sp-card"><h3>What each model says</h3><div id="models"></div><p class="sp-small">Speed in km/s. The white tick is the real speed.</p></div>
+      <div class="sp-card"><h3>Where it sits</h3><canvas id="map" width="560" height="420"></canvas><p class="sp-small">Every dot is a test asteroid: real speed across, ANN prediction up. On the dashed line = perfect. &#9733; = result</p></div>
+    </div>
+
+    <div class="sp-card">
+      <h3>Make your own asteroid</h3>
+      <div class="sp-lab">
+        <div id="sliders"></div>
+        <div><svg id="orbit" viewBox="0 0 400 260" role="img" aria-label="Orbit drawing"></svg><div class="sp-live" id="live"></div></div>
+      </div>
+    </div>
+
+    <div class="sp-card">
+      <h3>The 7 models</h3>
+      <div class="sp-models" id="cls"></div>
+    </div>
+  </div>
+  <footer class="sp-foot">Applied Machine Learning Lab project &middot; Part 1: Regression &middot; Syed Ameer Hamza (23L-6034) &amp; Meher Un Nisa (23L-6001)<br>Data: NASA JPL Near-Earth Objects (Kaggle). Train and test sets are split by asteroid, so test asteroids were never seen in training. Best model: ANN (64-32, ReLU), R&sup2; 0.736 on the test set.</footer>
+</div>
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="MainContent">
+<script src="<%= ResolveUrl("~/ML/data/asteroids.js") %>?v=1"></script>
+<script src="<%= ResolveUrl("~/ML/js/asteroids.js") %>?v=2"></script>
+<script src="<%= ResolveUrl("~/ML/js/space-bg.js") %>?v=2"></script>
+</asp:Content>
+

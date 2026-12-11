@@ -1,0 +1,74 @@
+﻿
+
+
+<asp:Content ContentPlaceHolderID="TitleContent">Romcom cluster finder | ML Lab | DebugDoc</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeadContent">
+<link href="<%= ResolveUrl("~/ML/css/romcom.css") %>?v=1" rel="stylesheet">
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="HeroContent">
+<div class="rc" data-posters="<%= ResolveUrl("~/ML/img/romcom/") %>">
+  <div class="rc-wrap">
+    <a class="rc-back" href="<%= ResolveUrl("~/ML/index.html") %>">&larr; ML Lab</a>
+    <header class="rc-header">
+      <div class="rc-kicker">Part 3 &middot; Clustering</div>
+      <h1>Romcom <span>Cluster</span> Finder</h1>
+      <p class="rc-sub">Type a movie and our K-Means clustering model (trained on 444 romantic comedies) tells you which group it belongs to.</p>
+    </header>
+
+    <div class="rc-search">
+      <input id="q" type="text" placeholder="Try &quot;Clueless&quot;, &quot;Mean Girls&quot;, &quot;Titanic&quot;&hellip;" autocomplete="off" aria-label="Movie title">
+      <div class="rc-sug" id="sug"></div>
+    </div>
+    <div class="rc-favs"><span>Our 7 favorites: tap a poster</span><div class="rc-posters" id="favs"></div></div>
+
+    <div class="rc-card rc-res" id="res">
+      <div class="rc-top"><img id="rp" alt="">
+      <div><h2 id="rt"></h2>
+      <div class="rc-meta" id="rm"></div>
+      <span class="rc-badge" id="rb"></span>
+      <p class="rc-desc" id="rd"></p></div></div>
+      <div class="rc-note" id="rn" style="display:none"></div>
+    </div>
+    <div class="rc-grid rc-res" id="res2">
+      <div class="rc-card"><h3>Closest movies ("movie twins")</h3><ul class="rc-tw" id="tw"></ul></div>
+      <div class="rc-card"><h3>Cluster map</h3><canvas id="map" width="560" height="420"></canvas><div class="rc-legend" id="lg"></div></div>
+    </div>
+
+    <div class="rc-card">
+      <h3>The 4 clusters</h3>
+      <div class="rc-clusters" id="cls"></div>
+    </div>
+
+    <div class="rc-card">
+      <h3>Four clustering methods, compared</h3>
+      <p class="rc-desc mt-0 mb-3">All four were run on the same 14 scaled features. DBSCAN's scores leave out its 50 noise points.</p>
+      <div class="rc-tblwrap">
+        <table class="rc-tbl">
+          <thead><tr><th>Method</th><th>Groups</th><th>Silhouette &uarr;</th><th>Davies-Bouldin &darr;</th><th>Calinski-Harabasz &uarr;</th></tr></thead>
+          <tbody>
+            <tr><td>K-Means (K=4)</td><td>4</td><td>0.162</td><td>1.928</td><td><b>53.9</b></td></tr>
+            <tr><td>Hierarchical (Ward)</td><td>4</td><td>0.101</td><td>2.225</td><td>44.2</td></tr>
+            <tr><td>DBSCAN (eps=3.0)</td><td>4 + 50 noise</td><td>0.219</td><td><b>1.324</b></td><td>25.0</td></tr>
+            <tr><td>Gaussian Mixture (K=4)</td><td>4</td><td><b>0.256</b></td><td>1.706</td><td>35.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rc-facts">
+        <div><b>K=4</b><small>highest K-Means silhouette between K=2 and 10</small></div>
+        <div><b>0.506</b><small>agreement (ARI) between K-Means and hierarchical</small></div>
+        <div><b>0.467</b><small>cophenetic correlation of the Ward dendrogram</small></div>
+        <div><b>6 of 7</b><small>favorites land in the same group: mainstream romcoms</small></div>
+      </div>
+    </div>
+  </div>
+  <footer class="rc-foot">Applied Machine Learning Lab project &middot; Part 3: Clustering &middot; Syed Ameer Hamza (23L-6034) &amp; Meher Un Nisa (23L-6001)<br>Data: The Movies Dataset (TMDB / MovieLens). Poster images from Wikipedia, shown for identification only; all rights belong to their owners. Model: K-Means, K=4, 14 features (budget, revenue, runtime, year, rating, votes, popularity, genres, plot topics).</footer>
+</div>
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="MainContent">
+<script src="<%= ResolveUrl("~/ML/data/romcom.js") %>?v=1"></script>
+<script src="<%= ResolveUrl("~/ML/js/romcom.js") %>?v=1"></script>
+</asp:Content>
+
